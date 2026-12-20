@@ -138,13 +138,13 @@ fun NoteListScreen(
         Column(modifier = Modifier.padding(inner).fillMaxSize()) {
             OutlinedTextField(
                 value = viewModel.query,
-                onValueChange = viewModel::setQuery,
+                onValueChange = viewModel::updateQuery,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                 placeholder = { Text("Cari catatan...") },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (viewModel.query.isNotEmpty()) {
-                        IconButton(onClick = { viewModel.setQuery("") }) {
+                        IconButton(onClick = { viewModel.updateQuery("") }) {
                             Icon(Icons.Default.Close, contentDescription = "Hapus pencarian")
                         }
                     }

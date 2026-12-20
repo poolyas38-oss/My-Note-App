@@ -118,7 +118,7 @@ class NoteEditorViewModel(
         scheduleSave()
     }
 
-    fun setLocked(value: Boolean) {
+    fun updateLocked(value: Boolean) {
         isLocked = value
         saveNow()
     }

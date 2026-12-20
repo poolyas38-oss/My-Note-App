@@ -170,11 +170,11 @@ fun NoteEditorScreen(
                                         if (settings.hasPin()) {
                                             showVerifyUnlock = true
                                         } else {
-                                            viewModel.setLocked(false)
+                                            viewModel.updateLocked(false)
                                         }
                                     } else {
                                         if (settings.hasPin()) {
-                                            viewModel.setLocked(true)
+                                            viewModel.updateLocked(true)
                                             Toast.makeText(context, "Catatan dikunci", Toast.LENGTH_SHORT).show()
                                         } else {
                                             showCreatePin = true
@@ -333,7 +333,7 @@ fun NoteEditorScreen(
             title = "Buat PIN",
             onCreate = { pin ->
                 settings.setPin(pin)
-                viewModel.setLocked(true)
+                viewModel.updateLocked(true)
                 showCreatePin = false
                 Toast.makeText(context, "Catatan dikunci", Toast.LENGTH_SHORT).show()
             },
@@ -346,7 +346,7 @@ fun NoteEditorScreen(
             title = "Hapus kunci catatan",
             verify = settings::verifyPin,
             onSuccess = {
-                viewModel.setLocked(false)
+                viewModel.updateLocked(false)
                 showVerifyUnlock = false
                 Toast.makeText(context, "Kunci dihapus", Toast.LENGTH_SHORT).show()
             },

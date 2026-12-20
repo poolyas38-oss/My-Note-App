@@ -75,7 +75,7 @@ class NoteListViewModel(application: Application) : AndroidViewModel(application
         return !note.isLocked && note.content.contains(text, ignoreCase = true)
     }
 
-    fun setQuery(value: String) {
+    fun updateQuery(value: String) {
         query = value
     }
 
